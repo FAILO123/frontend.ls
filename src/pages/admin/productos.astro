@@ -1,0 +1,51 @@
+---
+import AdminLayout from "@/layouts/AdminLayout.astro";
+const products = [
+  { name: 'Hojas de Parra Clásicas', category: 'Entradas', price: 'S/ 14.00', stock: 30, status: 'Activo' },
+  { name: 'Shawarma de Pollo', category: 'Shawarma', price: 'S/ 18.00', stock: 18, status: 'Activo' },
+  { name: 'Baklava', category: 'Postres', price: 'S/ 10.00', stock: 12, status: 'Activo' },
+];
+---
+<AdminLayout>
+  <div class="space-y-8">
+    <section>
+      <p class="font-bold text-emerald-400">Productos</p>
+      <h1 class="mt-2 text-4xl font-black text-white">Gestión de menú</h1>
+      <p class="mt-2 text-zinc-400">Formulario visual para conectar después con Nest + PostgreSQL.</p>
+    </section>
+
+    <section class="grid gap-6 lg:grid-cols-[0.8fr_1.2fr]">
+      <form class="rounded-3xl border border-zinc-800 bg-zinc-900 p-6">
+        <h2 class="text-2xl font-black text-white">Añadir producto</h2>
+        <div class="mt-5 grid gap-4">
+          <input class="rounded-2xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-white" placeholder="Nombre del producto" />
+          <input class="rounded-2xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-white" placeholder="Categoría" />
+          <input class="rounded-2xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-white" placeholder="Precio" />
+          <input class="rounded-2xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-white" placeholder="Stock" />
+          <textarea class="min-h-24 rounded-2xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-white" placeholder="Descripción"></textarea>
+          <button type="button" class="rounded-full bg-emerald-500 px-6 py-3 font-black text-zinc-950">Guardar producto</button>
+        </div>
+      </form>
+
+      <article class="overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-900">
+        <div class="border-b border-zinc-800 p-6">
+          <h2 class="text-2xl font-black text-white">Lista de productos</h2>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-zinc-950 text-zinc-400">
+              <tr><th class="p-4">Producto</th><th class="p-4">Categoría</th><th class="p-4">Precio</th><th class="p-4">Stock</th><th class="p-4">Estado</th><th class="p-4">Acciones</th></tr>
+            </thead>
+            <tbody>
+              {products.map((p) => (
+                <tr class="border-t border-zinc-800">
+                  <td class="p-4 font-bold text-white">{p.name}</td><td class="p-4 text-zinc-300">{p.category}</td><td class="p-4 text-emerald-400 font-black">{p.price}</td><td class="p-4 text-zinc-300">{p.stock}</td><td class="p-4"><span class="rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-bold text-emerald-300">{p.status}</span></td><td class="p-4 text-zinc-300">Editar / Eliminar</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+  </div>
+</AdminLayout>

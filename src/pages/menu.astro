@@ -1,0 +1,50 @@
+---
+import '@/styles/globals.css';
+import { PublicNavbar } from '@/modules/user/components/PublicNavbar';
+
+const products = [
+  { id: 1, name: 'Hojas de Parra Clásicas', category: 'Entradas', price: 14, desc: 'Rellenas con arroz, carne y especias árabes.', emoji: '🍃' },
+  { id: 2, name: 'Hummus con Pan Pita', category: 'Entradas', price: 12, desc: 'Crema de garbanzos con aceite de oliva.', emoji: '🫓' },
+  { id: 3, name: 'Shawarma de Pollo', category: 'Shawarma', price: 18, desc: 'Pollo marinado, vegetales y salsa de ajo.', emoji: '🌯' },
+  { id: 4, name: 'Falafel Crocante', category: 'Comidas', price: 16, desc: 'Croquetas de garbanzo con ensalada fresca.', emoji: '🧆' },
+  { id: 5, name: 'Parrilla Árabe Mixta', category: 'Parrillas', price: 32, desc: 'Carnes especiadas, arroz árabe y ensalada.', emoji: '🍖' },
+  { id: 6, name: 'Baklava', category: 'Postres', price: 10, desc: 'Dulce árabe con frutos secos y miel.', emoji: '🍯' },
+];
+---
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Menú | Hojas de Parra Spitz</title>
+  </head>
+  <body class="min-h-screen bg-zinc-950 text-zinc-100">
+    <PublicNavbar client:only="react" />
+    <main class="mx-auto max-w-7xl px-6 py-12">
+      <div class="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p class="font-bold text-emerald-400">Menú</p>
+          <h1 class="mt-2 text-5xl font-black text-white">Productos desde PostgreSQL</h1>
+          <p class="mt-3 max-w-2xl text-zinc-400">Cuando el backend Nest esté listo, estos productos se pueden reemplazar por una petición GET a <code class="text-emerald-300">/products</code>.</p>
+        </div>
+        <a href="/checkout" class="rounded-full bg-emerald-500 px-6 py-3 font-black text-zinc-950">Ir al checkout</a>
+      </div>
+
+      <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {products.map((p) => (
+          <article class="overflow-hidden rounded-3xl border border-zinc-800 bg-zinc-900 shadow-xl">
+            <div class="flex h-44 items-center justify-center bg-gradient-to-br from-zinc-800 to-zinc-950 text-7xl">{p.emoji}</div>
+            <div class="p-6">
+              <span class="rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-bold text-emerald-300">{p.category}</span>
+              <h2 class="mt-4 text-2xl font-black text-white">{p.name}</h2>
+              <p class="mt-2 min-h-14 text-zinc-400">{p.desc}</p>
+              <div class="mt-5 flex items-center justify-between">
+                <p class="text-3xl font-black text-emerald-400">S/ {p.price.toFixed(2)}</p>
+                <a href="/checkout" class="rounded-full bg-white px-4 py-2 text-sm font-black text-zinc-950">Pedir</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </main>
+  </body>
+</html>

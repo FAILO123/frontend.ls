@@ -1,0 +1,35 @@
+---
+import '@/styles/globals.css';
+import { PublicNavbar } from '@/modules/user/components/PublicNavbar';
+---
+<html lang="es">
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Checkout</title></head>
+  <body class="min-h-screen bg-zinc-950 text-zinc-100">
+    <PublicNavbar client:only="react" />
+    <main class="mx-auto grid max-w-6xl gap-8 px-6 py-12 lg:grid-cols-[1.2fr_0.8fr]">
+      <section class="rounded-3xl border border-zinc-800 bg-zinc-900 p-8">
+        <p class="font-bold text-emerald-400">Checkout</p>
+        <h1 class="mt-2 text-4xl font-black text-white">Datos del pedido</h1>
+        <form class="mt-8 grid gap-5">
+          <input class="rounded-2xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-white" placeholder="Nombre completo" />
+          <input class="rounded-2xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-white" placeholder="Teléfono / WhatsApp" />
+          <input class="rounded-2xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-white" placeholder="Dirección de entrega" />
+          <select class="rounded-2xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-white">
+            <option>Método de pago</option><option>Yape / Plin</option><option>Efectivo</option><option>Tarjeta</option>
+          </select>
+          <textarea class="min-h-28 rounded-2xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-white" placeholder="Notas del pedido"></textarea>
+          <button type="button" class="rounded-full bg-emerald-500 px-6 py-3 font-black text-zinc-950 hover:bg-emerald-400">Confirmar pedido</button>
+        </form>
+      </section>
+      <aside class="rounded-3xl border border-zinc-800 bg-zinc-900 p-8">
+        <h2 class="text-2xl font-black text-white">Resumen</h2>
+        <div class="mt-6 space-y-4 text-zinc-300">
+          <div class="flex justify-between"><span>Shawarma de pollo</span><strong>S/ 18.00</strong></div>
+          <div class="flex justify-between"><span>Hummus con pita</span><strong>S/ 12.00</strong></div>
+          <div class="flex justify-between"><span>Delivery</span><strong>S/ 5.00</strong></div>
+        </div>
+        <div class="mt-6 border-t border-zinc-800 pt-6 flex justify-between text-2xl font-black text-emerald-400"><span>Total</span><span>S/ 35.00</span></div>
+      </aside>
+    </main>
+  </body>
+</html>

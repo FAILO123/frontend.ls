@@ -1,0 +1,28 @@
+---
+import '@/styles/globals.css';
+import { PublicNavbar } from '@/modules/user/components/PublicNavbar';
+---
+<html lang="es">
+  <head><meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><title>Bot IA</title></head>
+  <body class="min-h-screen bg-zinc-950 text-zinc-100">
+    <PublicNavbar client:only="react" />
+    <main class="mx-auto max-w-4xl px-6 py-12">
+      <section class="rounded-[2rem] border border-zinc-800 bg-zinc-900 p-6 shadow-2xl">
+        <div class="border-b border-zinc-800 pb-5">
+          <p class="font-bold text-emerald-400">Bot IA</p>
+          <h1 class="text-4xl font-black text-white">Asistente de pedidos</h1>
+          <p class="mt-2 text-zinc-400">Interfaz preparada para conectar luego con el endpoint IA del backend Nest.</p>
+        </div>
+        <div class="mt-6 space-y-4">
+          <div class="max-w-[80%] rounded-3xl bg-emerald-500 p-4 font-semibold text-zinc-950">Hola, soy el Bot IA. ¿Qué tipo de comida árabe deseas probar hoy?</div>
+          <div class="ml-auto max-w-[80%] rounded-3xl bg-zinc-800 p-4 text-zinc-200">Quiero algo con pollo y una bebida.</div>
+          <div class="max-w-[80%] rounded-3xl bg-emerald-500 p-4 font-semibold text-zinc-950">Te recomiendo un Shawarma de Pollo con limonada. También puedes agregar hummus para compartir.</div>
+        </div>
+        <div class="mt-6 flex gap-3">
+          <input class="flex-1 rounded-full border border-zinc-700 bg-zinc-950 px-5 py-3 text-white" placeholder="Escribe tu consulta..." />
+          <button class="rounded-full bg-white px-6 py-3 font-black text-zinc-950">Enviar</button>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,57 @@
+---
+import "@/styles/globals.css";
+const currentPath = Astro.url.pathname;
+const links = [
+  { href: "/admin/dashboard", label: "Dashboard", icon: "📊" },
+  { href: "/admin/productos", label: "Productos", icon: "🍽️" },
+  { href: "/admin/pedidos", label: "Pedidos", icon: "🧾" },
+  { href: "/admin/anuncios", label: "Anuncios", icon: "📢" },
+  { href: "/", label: "Ver web", icon: "🏠" },
+];
+---
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Panel Admin | Hojas de Parra Spitz</title>
+  </head>
+  <body class="min-h-screen bg-zinc-950 text-zinc-100 font-sans">
+    <div class="min-h-screen md:grid md:grid-cols-[280px_1fr]">
+      <aside class="border-b border-zinc-800 bg-zinc-950 p-5 md:min-h-screen md:border-b-0 md:border-r">
+        <a href="/admin/dashboard" class="block">
+          <p class="text-xs uppercase tracking-[0.35em] text-emerald-400">Admin panel</p>
+          <h1 class="mt-2 text-2xl font-black tracking-tight text-white">Hojas de Parra <span class="text-emerald-500">Spitz</span></h1>
+        </a>
+        <nav class="mt-8 grid gap-2">
+          {links.map((item) => (
+            <a href={item.href} class:list={[
+              "flex items-center gap-3 rounded-2xl px-4 py-3 text-sm font-semibold transition",
+              currentPath === item.href ? "bg-emerald-500 text-zinc-950" : "text-zinc-300 hover:bg-zinc-900 hover:text-white"
+            ]}>
+              <span>{item.icon}</span>{item.label}
+            </a>
+          ))}
+        </nav>
+        <div class="mt-8 rounded-3xl border border-zinc-800 bg-zinc-900/60 p-4">
+          <p class="text-sm font-bold text-white">Usuario administrador</p>
+          <p class="mt-1 text-xs text-zinc-400">Gestiona productos, pedidos y anuncios.</p>
+          <a href="/login" class="mt-4 inline-flex text-sm font-bold text-red-400 hover:text-red-300">Cerrar sesión</a>
+        </div>
+      </aside>
+      <main class="min-h-screen">
+        <header class="sticky top-0 z-20 border-b border-zinc-800 bg-zinc-950/80 px-6 py-4 backdrop-blur">
+          <div class="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p class="text-xs uppercase tracking-[0.25em] text-zinc-500">Restaurante árabe</p>
+              <h2 class="text-xl font-bold text-white">Gestión del sistema</h2>
+            </div>
+            <a href="/admin/productos" class="rounded-full bg-emerald-500 px-5 py-2 text-sm font-black text-zinc-950 hover:bg-emerald-400">+ Añadir producto</a>
+          </div>
+        </header>
+        <section class="p-6 md:p-8">
+          <slot />
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+---
+import AdminLayout from "@/layouts/AdminLayout.astro";
+---
+<AdminLayout>
+  <section class="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
+    <div>
+      <p class="font-bold text-emerald-400">Anuncios</p>
+      <h1 class="mt-2 text-4xl font-black text-white">Promociones del restaurante</h1>
+      <p class="mt-3 text-zinc-400">Crea banners o promociones para mostrarlas en el inicio.</p>
+    </div>
+    <form class="rounded-3xl border border-zinc-800 bg-zinc-900 p-6">
+      <div class="grid gap-4">
+        <input class="rounded-2xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-white" placeholder="Título del anuncio" />
+        <input class="rounded-2xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-white" placeholder="Descuento o promoción" />
+        <textarea class="min-h-28 rounded-2xl border border-zinc-700 bg-zinc-950 px-4 py-3 text-white" placeholder="Descripción del anuncio"></textarea>
+        <button type="button" class="rounded-full bg-emerald-500 px-6 py-3 font-black text-zinc-950">Publicar anuncio</button>
+      </div>
+    </form>
+  </section>
+</AdminLayout>
